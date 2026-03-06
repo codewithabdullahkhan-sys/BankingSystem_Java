@@ -1,10 +1,17 @@
 public class Account {
+    private static int counter = 1;
+    private int id;
     private String accountHolderName ;
     private double balance;
 
-    public  Account(String accountHolderName, double balance){
+    public  Account(int id,String accountHolderName, double balance){
+        this.id = id;
+        this.id = counter++;
         this.accountHolderName = accountHolderName;
         this.balance = balance;
+    }
+    public int getId(){
+        return id;
     }
     public String getAccountHolderName() {
         return accountHolderName;
@@ -13,6 +20,7 @@ public class Account {
     public double getBalance() {
         return balance;
     }
+
     public void deposit(double amount){
         if (amount > 0){
             balance += amount;
@@ -21,6 +29,7 @@ public class Account {
             System.out.println("Invalid Amount");
         }
     }
+
     public void withdraw(double amount){
         if (amount > balance){
             System.out.println("Insufficient balance");
@@ -34,6 +43,6 @@ public class Account {
 
     @Override
     public String toString() {
-        return "Name: " + accountHolderName + "| Balance: " + balance;
+        return "ID: " + id + " | Name: " + accountHolderName + "| Balance: " + balance;
     }
 }
